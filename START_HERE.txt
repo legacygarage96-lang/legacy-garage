@@ -1,0 +1,18 @@
+LEGACY.GARAGE WEBSITE
+
+Files:
+- index.html: public customer website
+- admin.html: private owner dashboard (open at /admin.html)
+- config.js: Supabase connection settings (currently placeholders)
+- supabase-schema.sql: database tables and security policies
+- README.txt: setup and deployment instructions
+- SETUP_MALAYALAM.txt: Malayalam setup instructions
+
+IMPORTANT:
+The website files are ready, but the live inventory, enquiry submission, and owner login
+will not work until you create a Supabase project, run supabase-schema.sql, create and
+authorize the owner account, and replace the two placeholders in config.js.
+
+Never put a Supabase service_role key or database password in config.js.
+Host the files over HTTPS (for example, GitHub Pages or Netlify), not by opening
+index.html directly from your phone's file manager.

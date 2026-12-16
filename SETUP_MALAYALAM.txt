@@ -1,0 +1,52 @@
+LEGACY.GARAGE — OWNER PANEL SETUP (MALAYALAM)
+
+പ്രധാന കാര്യം
+ഈ ZIP-ൽ ഉള്ള Owner Panel ഇപ്പോൾ Supabase-ുമായി ബന്ധിപ്പിച്ചിട്ടില്ല. അതുകൊണ്ടാണ് “Supabase is not configured” എന്ന സന്ദേശം വരുന്നത്. ZIP മാത്രം തുറന്നാൽ Login പ്രവർത്തിക്കില്ല. താഴെയുള്ള സൗജന്യ Supabase setup പൂർത്തിയാക്കണം.
+
+1. Supabase അക്കൗണ്ട് ഉണ്ടാക്കുക
+https://supabase.com/ തുറന്ന് സൗജന്യ Project സൃഷ്ടിക്കുക.
+
+2. Database തയ്യാറാക്കുക
+Supabase Dashboard → SQL Editor → New query തുറക്കുക.
+ഈ ZIP-ലുള്ള supabase-schema.sql ഫയലിലെ മുഴുവൻ SQL കോഡ് paste ചെയ്ത് Run അമർത്തുക.
+
+3. Owner account ഉണ്ടാക്കുക
+Supabase Dashboard → Authentication → Users → Add user തിരഞ്ഞെടുക്കുക.
+Owner-ന്റെ email-ഉം ശക്തമായ password-ഉം നൽകുക. ഈ email ആണ് Owner Panel-ലെ Username.
+User സൃഷ്ടിച്ച ശേഷം അതിന്റെ UUID copy ചെയ്യുക.
+
+4. Owner permission നൽകുക
+SQL Editor-ൽ താഴെയുള്ള query പ്രവർത്തിപ്പിക്കുക. UUID സ്ഥാനത്ത് നിങ്ങളുടെ Owner UUID ചേർക്കുക:
+
+insert into public.profiles(id,is_admin) values('YOUR-OWNER-USER-UUID',true);
+
+5. Public sign-up ഓഫ് ചെയ്യുക
+Authentication settings-ൽ പുതിയ public user sign-ups disable ചെയ്യുക. Owner account സൃഷ്ടിച്ച ശേഷം മാത്രമേ ഇത് ചെയ്യാവൂ.
+
+6. Supabase connection values എടുക്കുക
+Project Settings → API തുറക്കുക. Project URL-ഉം publishable/anon public key-ഉം copy ചെയ്യുക.
+
+7. config.js മാറ്റുക
+Text editor-ൽ config.js തുറന്ന് താഴെയുള്ള രണ്ട് placeholder-കൾ മാറ്റുക:
+window.LEGACY_SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
+window.LEGACY_SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_PUBLIC_KEY";
+
+നിങ്ങളുടെ Project URL-ഉം publishable/anon public key-ഉം മാത്രം ചേർക്കുക. service_role key അല്ലെങ്കിൽ database password ഒരിക്കലും browser files-ൽ ഇടരുത്.
+
+8. Website publish ചെയ്യുക
+GitHub-ൽ repository സൃഷ്ടിച്ച് index.html, admin.html, config.js ഫയലുകൾ repository root-ലേക്ക് upload ചെയ്യുക. Settings → Pages → Deploy from a branch → main → /(root) → Save тохируулിക്കുക.
+
+9. Owner login
+Published website-ൽ /admin.html തുറക്കുക. Step 3-ൽ സൃഷ്ടിച്ച Owner email-ഉം password-ഉം ഉപയോഗിച്ച് login ചെയ്യുക.
+
+Troubleshooting
+• “Supabase is not configured” = config.js-ൽ Project URL/key ഇനിയും ചേർത്തിട്ടില്ല, അല്ലെങ്കിൽ മാറ്റിയ config.js website-ലേക്ക് upload ചെയ്തിട്ടില്ല.
+• “Invalid login credentials” = Owner email/password പരിശോധിക്കുക.
+• “not authorised as the LEGACY.GARAGE owner” = Step 4-ലെ UUID-വും profiles entry-യും പരിശോധിക്കുക.
+• “relation does not exist” = supabase-schema.sql മുഴുവനായി Run ചെയ്തിട്ടുണ്ടോ പരിശോധിക്കുക.
+• Browser-ൽ file:// URL ഉപയോഗിക്കുന്നതിനുപകരം website-നെ GitHub Pages പോലുള്ള HTTPS hosting-ൽ publish ചെയ്ത് ഉപയോഗിക്കുക.
+
+SECURITY
+Supabase anon/publishable key browser-ൽ ашигിക്കാനായി രൂപകൽപ്പന ചെയ്തതാണ്; എന്നാൽ സുരക്ഷ RLS policies-ലാണ്. service_role key ഒരിക്കലും പങ്കിടരുത്. Owner password ആരുമായും പങ്കിടരുത്.
+
+കുറിപ്പ്: Supabase URL/key ഇല്ലാതെ ഈ ZIP-നെ പൂർണ്ണമായി connect ചെയ്യാനോ യഥാർത്ഥ Owner login പരിശോധിക്കാനോ കഴിയില്ല. ഈ വിവരങ്ങൾ ചേർത്തശേഷം മാത്രമേ Login പ്രവർത്തിക്കൂ.
